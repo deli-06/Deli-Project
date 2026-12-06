@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Faculty Cabin Status — Student &amp; Teacher Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <div class="title-row">
+          <h1>Class Faculty Cabin Status</h1>
+          <span id="modeBadge" class="mode-badge mode-student">Student View</span>
+        </div>
+        <p class="subtitle">Check cabin availability for your class faculty before heading out</p>
+      </div>
+
+      <div class="header-actions">
+        <button id="teacherAuthBtn" class="btn btn-primary" type="button">
+          Teacher Login
+        </button>
+        <button id="resetDemoBtn" class="btn btn-ghost hidden" type="button" title="Restore class faculty list">
+          Reset List
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Strip -->
+    <section class="stats-grid" aria-label="Availability summary">
+      <div class="stat-card">
+        <span class="stat-label">Class Faculty</span>
+        <strong id="statTotal" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card available">
+        <span class="stat-label">In Cabin</span>
+        <strong id="statAvailable" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card busy">
+        <span class="stat-label">In Class / Lab / Meeting</span>
+        <strong id="statBusy" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card away">
+        <span class="stat-label">Back Soon / Leave</span>
+        <strong id="statAway" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- Teacher PIN Login Panel -->
+    <section id="loginPanel" class="panel hidden" aria-label="Teacher login">
+      <div class="panel-header">
+        <h2>Teacher Portal Access</h2>
+        <button id="closeLoginBtn" class="icon-btn" type="button" aria-label="Close login">✕</button>
+      </div>
+      <form id="pinForm" class="login-form">
+        <div class="field">
+          <label for="loginFacultySelect">Select Faculty Member</label>
+          <select id="loginFacultySelect" required></select>
+        </div>
+
+        <div class="field">
+          <label for="teacherPinInput">Enter Faculty PIN</label>
+          <input
+            id="teacherPinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Enter your PIN"
+            required
+          />
+        </div>
+
+        <div class="field form-submit">
+          <button type="submit" class="btn btn-primary">Unlock Teacher Mode</button>
+        </div>
+      </form>
+      <p id="pinError" class="error-text hidden">Incorrect PIN for the selected faculty member.</p>
+    </section>
+
+    <!-- Teacher Status Update & Change PIN Panel -->
+    <section id="updatePanel" class="panel hidden" aria-label="Update faculty status">
+      <div class="panel-header">
+        <h2>Teacher Status Update</h2>
+        <button id="closePanelBtn" class="icon-btn" type="button" aria-label="Close update panel">✕</button>
+      </div>
+
+      <form id="statusForm" class="form-grid">
+        <div class="field">
+          <label for="facultySelect">Faculty Member</label>
+          <select id="facultySelect" required></select>
+        </div>
+
+        <div class="field">
+          <label for="statusSelect">Current Status</label>
+          <select id="statusSelect" required>
+            <option value="In Cabin">In Cabin</option>
+            <option value="In Class / Lab">In Class / Lab</option>
+            <option value="In Meeting">In Meeting</option>
+            <option value="Back Soon">Back Soon</option>
+            <option value="On Leave / OD">On Leave / OD</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cabinInput">Cabin / Block</label>
+          <input
+            id="cabinInput"
+            type="text"
+            placeholder="e.g., Block A · Room 204"
+          />
+        </div>
+
+        <div class="field">
+          <label for="returnTimeInput">Return Time / Note</label>
+          <input
+            id="returnTimeInput"
+            type="text"
+            placeholder="e.g., Back by 2:30 PM or Taking Lab"
+          />
+        </div>
+
+        <div class="field form-submit">
+          <button type="submit" class="btn btn-primary">Save Status</button>
+        </div>
+      </form>
+
+      <hr class="panel-divider" />
+
+      <div class="subpanel-header">
+        <h3>Change My PIN</h3>
+        <span id="pinPolicyLabel" class="pin-policy-hint"></span>
+      </div>
+
+      <form id="changePinForm" class="login-form">
+        <div class="field">
+          <label for="currentPinInput">Current PIN</label>
+          <input
+            id="currentPinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Enter current PIN"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label id="newPinLabel" for="newPinInput">New PIN</label>
+          <input
+            id="newPinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Enter new PIN"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="confirmPinInput">Confirm New PIN</label>
+          <input
+            id="confirmPinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="Re-enter new PIN"
+            required
+          />
+        </div>
+
+        <div class="field form-submit">
+          <button id="changePinBtn" type="submit" class="btn btn-ghost">Update PIN</button>
+        </div>
+      </form>
+      <p id="pinChangeMessage" class="helper-msg hidden"></p>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="controls" aria-label="Search and filter faculty">
+      <input
+        id="searchInput"
+        type="search"
+        class="search-input"
+        placeholder="Search by faculty name, subject, cabin, or note..."
+      />
+
+      <select id="subjectFilter" class="select-filter" aria-label="Filter by subject">
+        <option value="ALL">All Subjects</option>
+      </select>
+
+      <select id="statusFilter" class="select-filter" aria-label="Filter by status">
+        <option value="ALL">All Statuses</option>
+        <option value="In Cabin">In Cabin</option>
+        <option value="In Class / Lab">In Class / Lab</option>
+        <option value="In Meeting">In Meeting</option>
+        <option value="Back Soon">Back Soon</option>
+        <option value="On Leave / OD">On Leave / OD</option>
+      </select>
+    </section>
+
+    <!-- Faculty Cards Grid -->
+    <section id="facultyGrid" class="cards-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
